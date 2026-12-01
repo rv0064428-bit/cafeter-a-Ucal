@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UCAL Connect - Menú Cafetería</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #e5e7eb;
+    }
+    .ucal-teal { background-color: #006b68; }
+    .ucal-teal-text { color: #006b68; }
+    .ucal-magenta { background-color: #8b1d6d; }
+    .ucal-magenta-text { color: #8b1d6d; }
+    .banner-gradient {
+      background: linear-gradient(115deg, #2a6f6b 0%, #5a4a6b 55%, #b88b9e 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .screen {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    .screen.active {
+      display: flex;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes pulsePointer {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-2px, -2px) scale(1.06); }
+    }
+    .animate-float-soft {
+      animation: floatSoft 3.2s ease-in-out infinite;
+    }
+    .animate-pointer-tap {
+      animation: pulsePointer 1.8s ease-in-out infinite;
+    }
+    .fija-card-motion,
+    .quick-clic-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .fija-card-motion:hover,
+    .quick-clic-card:hover {
+      transform: translateY(-2px);
+    }
+    .fija-card-motion:active,
+    .quick-clic-card:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-2 sm:p-6">
+
+  <!-- Mobile Phone Frame -->
+  <div class="w-full max-w-[390px] h-[812px] bg-[#f4f6f8] rounded-[40px] shadow-2xl border-[8px] border-gray-900 overflow-hidden flex flex-col relative">
+
+    <!-- ==================== SCREEN 1: INICIO ==================== -->
+    <div id="screen-home" class="screen active flex-col h-full justify-between">
+      <div class="ucal-teal text-white px-5 pt-8 pb-5 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-white text-[#006b68] flex items-center justify-center font-bold">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+          </div>
+          <span class="font-semibold text-sm">Hola, Estudiante UCAL</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <svg class="w-5 h-5 opacity-90" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <circle cx="8.5" cy="10.5" r="1.5"/>
+            <path d="M6 15c0-1.5 5-1.5 5 0M14 10h4M14 14h3"/>
+          </svg>
+          <svg class="w-5 h-5 opacity-90" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-2 space-y-5">
+        <div class="banner-gradient rounded-2xl p-4 text-white shadow-md relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <div class="w-[62%] z-10">
+              <h2 class="text-xl font-extrabold leading-tight mb-3">¡Descubre el menú de hoy!</h2>
+              <button type="button" data-go-menu="true" class="ucal-magenta hover:opacity-95 active:scale-95 transition text-white text-[11px] font-bold px-3.5 py-2 rounded-full shadow uppercase tracking-wide cursor-pointer">
+                ACCEDER AL MENÚ DE HOY!
+              </button>
+            </div>
+            <div class="w-[38%] flex flex-col items-center justify-center">
+              <svg class="w-24 h-24" viewBox="0 0 120 110" fill="none">
+                <path d="M48 28 C44 20, 52 14, 48 6" stroke="#4a4a4a" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M60 25 C56 17, 64 11, 60 3" stroke="#4a4a4a" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M72 28 C68 20, 76 14, 72 6" stroke="#4a4a4a" stroke-width="2.2" stroke-linecap="round"/>
+                <ellipse cx="60" cy="76" rx="46" ry="18" fill="#ffffff" stroke="#333" stroke-width="2"/>
+                <ellipse cx="60" cy="75" rx="36" ry="12" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+                <ellipse cx="52" cy="68" rx="18" ry="10" fill="#b4693e" stroke="#333" stroke-width="1.8"/>
+                <path d="M42 66 Q52 62 62 67" stroke="#78350f" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="74" cy="67" r="8" fill="#65a30d" stroke="#333" stroke-width="1.5"/>
+                <circle cx="66" cy="73" r="6" fill="#eab308" stroke="#333" stroke-width="1.5"/>
+                <circle cx="44" cy="75" r="5" fill="#dc2626" stroke="#333" stroke-width="1.5"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-center gap-1.5 -mt-2">
+          <span class="w-2 h-2 rounded-full bg-[#8b1d6d]"></span>
+          <span class="w-2 h-2 rounded-full bg-gray-300"></span>
+          <span class="w-2 h-2 rounded-full bg-gray-300"></span>
+        </div>
+
+        <!-- Sección: Las fijas (1, 2, 3 y 4 con movimiento) -->
+        <div>
+          <h3 class="font-bold text-gray-800 text-base mb-2.5">Las fijas</h3>
+          <div id="fijas-track" class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+            <div onclick="showHomeNotice('Accesos: Entra a tu portal con tu correo institucional UCAL')" class="fija-card-motion min-w-[235px] bg-white rounded-xl shadow-sm border border-gray-100 flex overflow-hidden shrink-0 cursor-pointer">
+              <div class="w-20 h-20 relative bg-gray-200 shrink-0">
+                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=200&q=80"
+                     onerror="this.src='https://placehold.co/200x200/006b68/ffffff?text=1'"
+                     alt="Accesos" class="w-full h-full object-cover">
+                <span class="absolute bottom-1 left-1 bg-[#006b68] text-white text-[10px] font-bold px-1.5 py-0.5 rounded">1</span>
+              </div>
+              <div class="p-2.5 flex items-center justify-between flex-1">
+                <p class="text-xs font-semibold text-gray-700 leading-snug">¿Dónde encuentro mis accesos?</p>
+                <span class="text-[#8b1d6d] text-sm font-bold">&rsaquo;</span>
+              </div>
+            </div>
+
+            <div onclick="showHomeNotice('Electivos: Revisa los créditos electivos de tu carrera en UCAL')" class="fija-card-motion min-w-[235px] bg-white rounded-xl shadow-sm border border-gray-100 flex overflow-hidden shrink-0 cursor-pointer">
+              <div class="w-20 h-20 relative bg-gray-200 shrink-0">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=200&q=80"
+                     onerror="this.src='https://placehold.co/200x200/006b68/ffffff?text=2'"
+                     alt="Cursos electivos" class="w-full h-full object-cover">
+                <span class="absolute bottom-1 left-1 bg-[#006b68] text-white text-[10px] font-bold px-1.5 py-0.5 rounded">2</span>
+              </div>
+              <div class="p-2.5 flex items-center justify-between flex-1">
+                <p class="text-xs font-semibold text-gray-700 leading-snug">¿Cuántos cursos electivos debo llevar durante mi carrera?</p>
+                <span class="text-[#8b1d6d] text-sm font-bold">&rsaquo;</span>
+              </div>
+            </div>
+
+            <div onclick="showHomeNotice('Diplomas interdisciplinarios: Combina especialidades en el campus')" class="fija-card-motion min-w-[235px] bg-white rounded-xl shadow-sm border border-gray-100 flex overflow-hidden shrink-0 cursor-pointer">
+              <div class="w-20 h-20 relative bg-gray-200 shrink-0">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=200&q=80"
+                     onerror="this.src='https://placehold.co/200x200/006b68/ffffff?text=3'"
+                     alt="Cursos electivos y diplomas" class="w-full h-full object-cover">
+                <span class="absolute bottom-1 left-1 bg-[#006b68] text-white text-[10px] font-bold px-1.5 py-0.5 rounded">3</span>
+              </div>
+              <div class="p-2.5 flex items-center justify-between flex-1">
+                <p class="text-xs font-semibold text-gray-700 leading-snug">¿Qué son los cursos electivos y qué son los diplomas interdisciplinarios?</p>
+                <span class="text-[#8b1d6d] text-sm font-bold">&rsaquo;</span>
+              </div>
+            </div>
+
+            <div onclick="showHomeNotice('Malla y diplomas: Consulta tus cursos y diplomas vigentes')" class="fija-card-motion min-w-[235px] bg-white rounded-xl shadow-sm border border-gray-100 flex overflow-hidden shrink-0 cursor-pointer">
+              <div class="w-20 h-20 relative bg-gray-200 shrink-0">
+                <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=200&q=80"
+                     onerror="this.src='https://placehold.co/200x200/006b68/ffffff?text=4'"
+                     alt="Diplomas interdisciplinarios" class="w-full h-full object-cover">
+                <span class="absolute bottom-1 left-1 bg-[#006b68] text-white text-[10px] font-bold px-1.5 py-0.5 rounded">4</span>
+              </div>
+              <div class="p-2.5 flex items-center justify-between flex-1">
+                <p class="text-xs font-semibold text-gray-700 leading-snug">¿Dónde puedo ver los diplomas interdisciplinarios y los cursos que debo llevar?</p>
+                <span class="text-[#8b1d6d] text-sm font-bold">&rsaquo;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carrusel animado: ¡Descubre lo último y mantente informado! -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-gray-800 text-sm">¡Descubre lo último y mantente informado!</h3>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="prevInfoSlide()" aria-label="Anterior" class="w-6 h-6 rounded-full bg-white border border-gray-200 text-gray-600 text-xs font-bold flex items-center justify-center cursor-pointer">&lsaquo;</button>
+              <button type="button" onclick="nextInfoSlide()" aria-label="Siguiente" class="w-6 h-6 rounded-full bg-white border border-gray-200 text-gray-600 text-xs font-bold flex items-center justify-center cursor-pointer">&rsaquo;</button>
+            </div>
+          </div>
+
+          <div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-white">
+            <div id="info-slides-track" class="flex w-full transition-transform duration-500 ease-out">
+              <!-- Slide 1: Integración UCAL y UPC -->
+              <div class="w-full shrink-0 grid grid-cols-12 min-h-[156px] bg-white">
+                <div class="col-span-7 p-3 flex flex-col justify-between bg-white">
+                  <div class="font-extrabold text-xl tracking-tight leading-none">
+                    <span class="text-[#008c82]">u</span><span class="text-[#c81d77]">c</span><span class="text-[#e11d48]">a</span><span class="text-[#f59e0b]">l</span>
+                  </div>
+                  <div>
+                    <p class="text-[11px] font-semibold text-gray-800 leading-tight">¿Tienes <span class="font-extrabold">consultas</span> sobre la integración</p>
+                    <p class="text-sm font-extrabold leading-tight mt-0.5"><span class="text-[#c81d77]">UCAL</span> <span class="text-gray-800">y</span> <span class="text-[#dc2626]">UPC?</span></p>
+                    <p class="text-[10px] text-gray-600 mt-0.5">Revisa las preguntas frecuentes</p>
+                  </div>
+                  <button type="button" onclick="showHomeNotice('Consultas sobre la integración UCAL y UPC disponibles')" class="bg-[#008c82] text-white text-[10.5px] font-bold px-3 py-1.5 rounded-full inline-flex items-center gap-1 w-fit cursor-pointer">
+                    <span>Haz clic aquí</span>
+                    <svg class="w-3.5 h-3.5 animate-pointer-tap" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M9 2l1.5 5.5L16 9l-5.5 1.5L9 16l-1.5-5.5L2 9l5.5-1.5L9 2z"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="col-span-5 relative overflow-hidden bg-sky-200">
+                  <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=400&q=80"
+                       onerror="this.src='https://placehold.co/240x180/0284c7/ffffff?text=UCAL'"
+                       alt="Sede UCAL" class="w-full h-full object-cover animate-float-soft">
+                  <svg class="h-full w-3.5 absolute top-0 -left-0.5 text-white pointer-events-none" viewBox="0 0 16 180" preserveAspectRatio="none" fill="currentColor">
+                    <path d="M0 0 L12 0 L7 18 L14 36 L6 55 L13 74 L5 94 L12 114 L6 134 L13 156 L7 180 L0 180 Z"/>
+                  </svg>
+                  <button type="button" onclick="showHomeNotice('WhatsApp oficial: 962 375 488')" class="absolute bottom-2 right-2 bg-[#dff5f2] rounded-full px-2 py-1 shadow flex items-center gap-1 max-w-[140px] cursor-pointer">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#25D366] text-white text-[8px] font-bold flex items-center justify-center shrink-0">W</span>
+                    <span class="text-[8px] font-semibold text-gray-800 leading-tight text-left">También puedes escribirnos por WhatsApp: <strong class="text-[#00736b]">962 375 488</strong></span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Slide 2: AHORA PUEDES PAGAR DESDE TU APP UCAL -->
+              <div class="w-full shrink-0 relative min-h-[156px] overflow-hidden bg-gradient-to-r from-[#007975] via-[#4a5c7a] to-[#8b2c78] text-white flex flex-col justify-between p-3.5">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=500&q=80"
+                     onerror="this.src='https://placehold.co/400x180/006b68/ffffff?text=App+UCAL'"
+                     alt="App UCAL" class="absolute inset-0 w-full h-full object-cover opacity-30">
+                <div class="relative z-10 flex justify-between items-center">
+                  <span class="bg-white/20 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Guía rápida</span>
+                  <span class="bg-white text-[#006b68] text-[9.5px] font-extrabold px-2 py-0.5 rounded-md animate-float-soft">App UCAL</span>
+                </div>
+                <div class="relative z-10 text-center space-y-1">
+                  <p class="text-sm font-extrabold uppercase tracking-wide">AHORA PUEDES PAGAR</p>
+                  <p class="text-base font-extrabold uppercase tracking-wide text-[#d9f99d]">DESDE TU APP UCAL</p>
+                  <button type="button" onclick="navigateTo('screen-payment')" class="bg-[#ec1c77] text-white text-[10px] font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full shadow cursor-pointer">
+                    MIRA UNA GUÍA AQUÍ
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="info-carousel-dots" class="flex justify-center gap-1.5">
+            <button type="button" onclick="setInfoSlide(0)" aria-label="Slide 1" class="info-dot w-2 h-2 rounded-full bg-[#8b1d6d] cursor-pointer"></button>
+            <button type="button" onclick="setInfoSlide(1)" aria-label="Slide 2" class="info-dot w-2 h-2 rounded-full bg-gray-300 cursor-pointer"></button>
+            <button type="button" data-go-menu="true" aria-label="Menú" class="info-dot w-2 h-2 rounded-full bg-gray-300 cursor-pointer"></button>
+          </div>
+        </div>
+
+        <!-- Sección: Lo que necesitas en un solo clic -->
+        <div>
+          <h3 class="font-bold text-gray-800 text-sm mb-2.5">Lo que necesitas en un solo clic</h3>
+          <div id="quick-clic-track" class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+            <div onclick="showHomeNotice('¡Ubícate en tu sede! Revisa los pabellones y pisos en campus')" class="quick-clic-card min-w-[135px] bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden shrink-0 cursor-pointer">
+              <div class="h-20 bg-[#007571] flex items-center justify-center p-2">
+                <div class="w-14 h-14 bg-white rounded-lg p-1 relative overflow-hidden animate-float-soft">
+                  <div class="w-full h-full bg-[#dbeafe] rounded relative">
+                    <div class="absolute inset-x-0 top-4 h-1 bg-white"></div>
+                    <div class="absolute inset-y-0 left-4 w-1 bg-white"></div>
+                    <span class="w-2 h-2 rounded-full bg-[#22c55e] absolute top-1.5 left-1.5"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#16a34a] absolute top-2 right-2"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#22c55e] absolute bottom-2 left-4"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="p-2">
+                <p class="text-[11px] font-bold text-gray-800 leading-snug">&iexcl;Ub&iacute;cate en tu sede!</p>
+              </div>
+            </div>
+
+            <div onclick="showHomeNotice('Mi fecha de pago: Consulta tus vencimientos en Finanzas')" class="quick-clic-card min-w-[135px] bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden shrink-0 cursor-pointer">
+              <div class="h-20 bg-[#007571] flex items-center justify-center p-2">
+                <div class="w-14 h-14 relative flex items-center justify-center animate-float-soft">
+                  <div class="w-11 h-11 bg-white rounded-lg overflow-hidden shadow-xs">
+                    <div class="h-3 bg-[#ef4444]"></div>
+                    <div class="grid grid-cols-3 gap-1 p-1.5">
+                      <span class="w-1.5 h-1.5 bg-[#1e3a8a] rounded-2xs"></span>
+                      <span class="w-1.5 h-1.5 bg-[#1e3a8a] rounded-2xs"></span>
+                      <span class="w-1.5 h-1.5 bg-[#1e3a8a] rounded-2xs"></span>
+                      <span class="w-1.5 h-1.5 bg-[#1e3a8a] rounded-2xs"></span>
+                      <span class="w-1.5 h-1.5 bg-[#1e3a8a] rounded-2xs"></span>
+                      <span class="w-1.5 h-1.5 bg-[#1e3a8a] rounded-2xs"></span>
+                    </div>
+                  </div>
+                  <div class="w-5 h-5 rounded-full bg-[#3b82f6] border border-white flex items-center justify-center text-white text-[9px] font-bold absolute bottom-0.5 right-0.5">&#9200;</div>
+                </div>
+              </div>
+              <div class="p-2">
+                <p class="text-[11px] font-bold text-gray-800 leading-snug">Mi fecha de pago</p>
+              </div>
+            </div>
+
+            <div onclick="navigateTo('screen-payment')" class="quick-clic-card min-w-[135px] bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden shrink-0 cursor-pointer">
+              <div class="h-20 bg-[#007571] flex items-center justify-center p-2">
+                <div class="w-14 h-14 relative flex items-center justify-center animate-float-soft">
+                  <div class="w-12 h-8 bg-[#ef4444] rounded-md p-1 flex flex-col justify-between">
+                    <span class="w-2.5 h-2 bg-[#facc15] rounded-2xs"></span>
+                    <span class="w-6 h-1 bg-white/80 rounded-full"></span>
+                  </div>
+                  <div class="w-5 h-6 bg-[#fde047] border border-[#ca8a04] rounded-xs flex items-center justify-center text-[9px] font-extrabold text-[#16a34a] absolute bottom-1 right-1">&#10003;</div>
+                </div>
+              </div>
+              <div class="p-2">
+                <p class="text-[11px] font-bold text-gray-800 leading-snug">Medios de pago</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sección: Mis cursos -->
+        <div>
+          <h3 class="font-bold text-gray-800 text-base mb-2.5">Mis cursos</h3>
+          <div class="space-y-2.5">
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 flex overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=200&q=80"
+                   onerror="this.src='https://placehold.co/200x200/006b68/ffffff?text=Cursos'"
+                   alt="Cursos" class="w-24 h-20 object-cover shrink-0">
+              <div class="p-3 flex flex-col justify-center">
+                <p class="text-xs font-semibold text-gray-700 leading-snug">Taller de Producción Audiovisual y Medios</p>
+                <span class="text-[11px] text-[#006b68] font-medium mt-1">Aula B-304 &bull; Turno Tarde</span>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 flex overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=200&q=80"
+                   onerror="this.src='https://placehold.co/200x200/8b1d6d/ffffff?text=Diseno'"
+                   alt="Diseño" class="w-24 h-20 object-cover shrink-0">
+              <div class="p-3 flex flex-col justify-center">
+                <p class="text-xs font-semibold text-gray-700 leading-snug">Diseño de Experiencia y Prototipado</p>
+                <span class="text-[11px] text-[#8b1d6d] font-medium mt-1">Lab Creativo A-201 &bull; Grupo 02</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p id="home-notice-msg" class="text-[11px] font-semibold text-[#006b68] text-center min-h-[16px]"></p>
+      </div>
+
+      <!-- Bottom Navigation Bar -->
+      <div class="bg-white border-t border-gray-200 px-2 py-2 flex justify-around items-center text-[10px] text-gray-500 shrink-0">
+        <button type="button" data-go-home="true" class="flex flex-col items-center text-[#8b1d6d] font-bold p-1 cursor-pointer">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          Inicio
+        </button>
+        <button type="button" class="flex flex-col items-center p-1">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          Mis cursos
+        </button>
+        <button type="button" class="flex flex-col items-center p-1">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Calendario
+        </button>
+        <button type="button" class="flex flex-col items-center p-1">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Finanzas
+        </button>
+        <button type="button" data-go-menu="true" class="flex flex-col items-center p-1 hover:text-[#006b68] cursor-pointer">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          Menú
+        </button>
+        <button type="button" id="nav-cafeteria" data-go-menu="true" class="flex flex-col items-center text-[#006b68] font-bold p-1 cursor-pointer">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zm4-6v2m4-2v2m4-2v2"/></svg>
+          Cafetería
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 2: MENÚ UCAL ==================== -->
+    <div id="screen-menu" class="screen flex-col h-full justify-between">
+      <div class="ucal-teal text-white px-5 pt-7 pb-3.5 flex items-center justify-between shrink-0">
+        <button type="button" data-go-home="true" class="p-1.5 rounded-full hover:bg-white/10 cursor-pointer" aria-label="Volver">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <h1 class="font-bold text-lg tracking-wide text-center">Menú UCAL</h1>
+        <div class="w-8"></div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto no-scrollbar px-4 pt-2.5 pb-2 space-y-2.5">
+        <div class="bg-white rounded-2xl p-2.5 shadow-sm border border-gray-100 flex items-center justify-between gap-2">
+          <div class="flex-1">
+            <h2 class="font-extrabold text-gray-800 text-[11px] uppercase tracking-wider mb-1">MENÚS DEL DÍA</h2>
+            <ul class="text-[10.5px] text-gray-600 space-y-0.5 font-medium">
+              <li>&bull; Menú Ejecutivo: Carne</li>
+              <li>&bull; Menú Ejecutivo: Pollo</li>
+              <li>&bull; Bowl Teriyaki</li>
+              <li>&bull; Burger Clásica</li>
+            </ul>
+          </div>
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=300&q=80"
+               onerror="this.src='https://placehold.co/300x200/006b68/ffffff?text=Menu+Ejecutivo'"
+               alt="Menú Ejecutivo" class="w-24 h-18 object-cover rounded-xl shadow-sm shrink-0">
+        </div>
+
+        <div class="bg-white rounded-2xl p-2.5 shadow-sm border border-gray-100">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-extrabold text-gray-800 text-[11px] uppercase tracking-wider">BEBIDA</span>
+            <span id="selected-drink-badge" class="text-[10.5px] font-bold text-[#006b68] bg-teal-50 px-2.5 py-0.5 rounded-full">
+              Chicha Morada
+            </span>
+          </div>
+          <div class="grid grid-cols-3 gap-2" id="drinks-grid">
+            <button type="button" onclick="selectDrink(0)" id="drink-card-0" class="drink-card rounded-xl p-1.5 border-2 border-[#006b68] bg-[#f8fafc] flex flex-col items-center text-center transition cursor-pointer">
+              <div class="w-full h-14 rounded-lg bg-white flex items-center justify-center overflow-hidden mb-1 p-1">
+                <img src="https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=240&q=80"
+                     onerror="this.onerror=null;this.src='https://placehold.co/180x160/f8fafc/6b21a8?text=Chicha';"
+                     alt="Chicha Morada" class="w-full h-full object-cover rounded-md block opacity-100">
+              </div>
+              <span class="text-[10px] font-bold text-gray-800 leading-tight">Chicha Morada</span>
+            </button>
+
+            <button type="button" onclick="selectDrink(1)" id="drink-card-1" class="drink-card rounded-xl p-1.5 border-2 border-transparent bg-[#f8fafc] flex flex-col items-center text-center transition cursor-pointer">
+              <div class="w-full h-14 rounded-lg bg-white flex items-center justify-center overflow-hidden mb-1 p-1">
+                <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=240&q=80"
+                     onerror="this.onerror=null;this.src='https://placehold.co/180x160/f8fafc/d97706?text=Maracuya';"
+                     alt="Maracuyá" class="w-full h-full object-cover rounded-md block opacity-100">
+              </div>
+              <span class="text-[10px] font-bold text-gray-800 leading-tight">Maracuyá</span>
+            </button>
+
+            <button type="button" onclick="selectDrink(2)" id="drink-card-2" class="drink-card rounded-xl p-1.5 border-2 border-transparent bg-[#f8fafc] flex flex-col items-center text-center transition cursor-pointer">
+              <div class="w-full h-14 rounded-lg bg-white flex items-center justify-center overflow-hidden mb-1 p-1">
+                <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=240&q=80"
+                     onerror="this.onerror=null;this.src='https://placehold.co/180x160/f8fafc/65a30d?text=Limonada';"
+                     alt="Limonada Frozen" class="w-full h-full object-cover rounded-md block opacity-100">
+              </div>
+              <span class="text-[10px] font-bold text-gray-800 leading-tight">Limonada Frozen</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl px-3 py-2 shadow-sm border border-gray-100">
+          <div class="flex items-start justify-between gap-2 mb-1.5">
+            <div>
+              <span class="font-extrabold text-gray-800 text-[11px] uppercase tracking-wider block">TIEMPO DE RECOJO</span>
+              <span id="live-pickup-preview" class="text-xs font-extrabold text-[#8b1d6d] block mt-0.5">
+                15 min
+              </span>
+            </div>
+            <div class="text-right">
+              <span class="font-extrabold text-gray-800 text-[10.5px] uppercase tracking-wider block">TIEMPO DE PREPARACIÓN</span>
+              <span id="live-prep-preview" class="text-xs font-extrabold text-[#006b68] bg-teal-50 border border-teal-200/80 px-2.5 py-0.5 rounded-full inline-block mt-0.5">
+                15 min
+              </span>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" onclick="selectPickupOption(15, this)" class="pickup-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border border-[#006b68] bg-[#006b68] text-white transition cursor-pointer">
+              15 min
+            </button>
+            <button type="button" onclick="selectPickupOption(25, this)" class="pickup-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border border-gray-200 bg-white text-gray-700 transition cursor-pointer">
+              25 min
+            </button>
+            <button type="button" onclick="selectPickupOption(40, this)" class="pickup-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border border-gray-200 bg-white text-gray-700 transition cursor-pointer">
+              40 min
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2" id="menu-grid">
+          <div onclick="selectDish(0)" id="dish-card-0" class="dish-card bg-white rounded-2xl p-2 shadow-sm border-2 border-[#8b1d6d] cursor-pointer transition hover:shadow-md relative">
+            <span class="absolute top-3 left-3 bg-[#006b68] text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded shadow">EJECUTIVO</span>
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80"
+                 onerror="this.src='https://placehold.co/300x200/006b68/ffffff?text=Ejecutivo+Carne'"
+                 alt="Menú Ejecutivo: Carne" class="w-full h-18 object-cover rounded-xl mb-1">
+            <div class="flex justify-between items-center px-0.5 gap-1">
+              <span class="text-[10.5px] font-bold text-gray-800 truncate">Menú Ejecutivo: Carne</span>
+              <span class="text-[10.5px] font-extrabold text-[#8b1d6d] shrink-0">S/ 13.00</span>
+            </div>
+          </div>
+
+          <div onclick="selectDish(1)" id="dish-card-1" class="dish-card bg-white rounded-2xl p-2 shadow-sm border-2 border-transparent cursor-pointer transition hover:shadow-md relative">
+            <span class="absolute top-3 left-3 bg-[#006b68] text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded shadow">EJECUTIVO</span>
+            <img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=400&q=80"
+                 onerror="this.src='https://placehold.co/300x200/006b68/ffffff?text=Ejecutivo+Pollo'"
+                 alt="Menú Ejecutivo: Pollo" class="w-full h-18 object-cover rounded-xl mb-1">
+            <div class="flex justify-between items-center px-0.5 gap-1">
+              <span class="text-[10.5px] font-bold text-gray-800 truncate">Menú Ejecutivo: Pollo</span>
+              <span class="text-[10.5px] font-extrabold text-[#006b68] shrink-0">S/ 12.00</span>
+            </div>
+          </div>
+
+          <div onclick="selectDish(2)" id="dish-card-2" class="dish-card bg-white rounded-2xl p-2 shadow-sm border-2 border-transparent cursor-pointer transition hover:shadow-md">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80"
+                 onerror="this.src='https://placehold.co/300x200/006b68/ffffff?text=Bowl+Teriyaki'"
+                 alt="Bowl Teriyaki" class="w-full h-18 object-cover rounded-xl mb-1">
+            <div class="flex justify-between items-center px-0.5 gap-1">
+              <span class="text-[10.5px] font-bold text-gray-800 truncate">Bowl Teriyaki</span>
+              <span class="text-[10.5px] font-extrabold text-[#006b68] shrink-0">S/ 11.50</span>
+            </div>
+          </div>
+
+          <div onclick="selectDish(3)" id="dish-card-3" class="dish-card bg-white rounded-2xl p-2 shadow-sm border-2 border-transparent cursor-pointer transition hover:shadow-md">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80"
+                 onerror="this.src='https://placehold.co/300x200/006b68/ffffff?text=Burger+Clasica'"
+                 alt="Burger Clásica" class="w-full h-18 object-cover rounded-xl mb-1">
+            <div class="flex justify-between items-center px-0.5 gap-1">
+              <span class="text-[10.5px] font-bold text-gray-800 truncate">Burger Clásica</span>
+              <span class="text-[10.5px] font-extrabold text-[#006b68] shrink-0">S/ 10.50</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-0.5">
+          <button type="button" onclick="navigateTo('screen-payment')" class="bg-white hover:bg-gray-50 active:scale-95 transition rounded-xl py-2.5 px-3 shadow-sm border border-gray-200 flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11"/>
+            </svg>
+            <span class="font-bold text-xs text-gray-800">Pedido</span>
+          </button>
+
+          <button type="button" onclick="toggleCartModal()" class="bg-white hover:bg-gray-50 active:scale-95 transition rounded-xl py-2.5 px-3 shadow-sm border border-gray-200 flex items-center justify-center gap-2 relative cursor-pointer">
+            <svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+            <span class="font-bold text-xs text-gray-800">Mi pedido</span>
+            <span id="cart-badge" class="absolute -top-2 -right-1.5 bg-[#8b1d6d] text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">1</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white border-t border-gray-200 px-3 py-2 flex justify-around items-center text-[10px] text-gray-500 shrink-0">
+        <button type="button" data-go-home="true" class="flex flex-col items-center text-gray-500 hover:text-[#8b1d6d] font-medium p-1 cursor-pointer">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          Inicio
+        </button>
+        <button type="button" class="flex flex-col items-center p-1">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          Mis cursos
+        </button>
+        <button type="button" class="flex flex-col items-center p-1">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Calendario
+        </button>
+        <button type="button" class="flex flex-col items-center p-1">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Finanzas
+        </button>
+        <button type="button" data-go-menu="true" class="flex flex-col items-center text-[#006b68] font-bold p-1 relative cursor-pointer">
+          <span class="w-8 h-0.5 bg-[#006b68] rounded-full absolute -top-2"></span>
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          Menú
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 3: MÉTODO DE PAGO ==================== -->
+    <div id="screen-payment" class="screen flex-col h-full justify-between bg-[#f4f6f8]">
+      <div class="pt-9 pb-4 px-5 flex items-center justify-between bg-white border-b border-gray-200 shrink-0">
+        <button type="button" data-go-menu="true" class="p-1.5 rounded-full hover:bg-gray-100 text-gray-700 cursor-pointer" aria-label="Volver al menú">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <h1 class="font-extrabold text-lg text-gray-800 tracking-wide">MÉTODO DE PAGO</h1>
+        <div class="w-6"></div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-3">
+        <div class="bg-white rounded-xl p-3 border border-gray-200 flex items-center justify-between text-xs gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img id="summary-dish-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=200&q=80"
+                 onerror="this.src='https://placehold.co/200x200/006b68/ffffff?text=Menu'"
+                 alt="Plato seleccionado" class="w-12 h-12 rounded-lg object-cover shrink-0">
+            <img id="summary-drink-img" src="https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=200&q=80"
+                 onerror="this.onerror=null;this.src='https://placehold.co/200x200/f8fafc/6b21a8?text=Bebida';"
+                 alt="Bebida seleccionada" class="w-12 h-12 rounded-lg object-cover bg-white border border-gray-200 p-0.5 shrink-0 opacity-100">
+            <div class="min-w-0">
+              <span class="text-gray-400 block text-[10px] uppercase font-bold">Tu selección</span>
+              <span id="summary-dish-name" class="font-bold text-gray-800 block truncate">Menú Ejecutivo: Carne + Chicha Morada</span>
+              <div class="flex flex-wrap items-center gap-2 mt-0.5">
+                <span id="summary-pickup-time" class="text-[11px] font-extrabold text-[#8b1d6d]">
+                  Tiempo de recojo: 15 min
+                </span>
+                <span class="text-gray-300 text-[10px]">&bull;</span>
+                <span id="summary-prep-time" class="text-[11px] font-extrabold text-[#006b68]">
+                  Tiempo de preparación: 15 min
+                </span>
+              </div>
+            </div>
+          </div>
+          <span id="summary-dish-price" class="font-extrabold text-[#006b68] text-sm shrink-0">S/ 13.00</span>
+        </div>
+
+        <div id="pay-box-yape" class="bg-white rounded-2xl border-2 border-gray-200 overflow-hidden transition">
+          <button type="button" onclick="selectPaymentMethod('yape')" class="w-full p-4 flex items-center justify-between text-left cursor-pointer">
+            <span class="font-bold text-base text-gray-800">YAPE</span>
+            <div class="w-10 h-10 rounded-xl bg-[#742284] flex items-center justify-center text-white font-extrabold text-xs italic shadow-sm">
+              yape
+            </div>
+          </button>
+          <div id="form-yape" class="hidden px-4 pb-4 pt-1 border-t border-gray-100 space-y-2.5 bg-purple-50/40">
+            <div>
+              <label class="block text-[11px] font-bold text-gray-600 mb-1">Número de celular Yape</label>
+              <input id="yape-phone" type="tel" maxlength="9" placeholder="999 888 777" class="w-full px-3 py-2 text-sm bg-white border border-gray-300 rounded-lg focus:outline-none focus:border-[#742284]">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-600 mb-1">Código de aprobación (6 dígitos)</label>
+              <input id="yape-code" type="text" maxlength="6" placeholder="123456" class="w-full px-3 py-2 text-sm bg-white border border-gray-300 rounded-lg tracking-widest font-mono focus:outline-none focus:border-[#742284]">
+            </div>
+          </div>
+        </div>
+
+        <div id="pay-box-card" class="bg-white rounded-2xl border-2 border-gray-200 overflow-hidden transition">
+          <button type="button" onclick="selectPaymentMethod('card')" class="w-full p-4 flex items-center justify-between text-left cursor-pointer">
+            <span class="font-bold text-base text-gray-800">TARJETA</span>
+            <svg class="w-10 h-8 text-gray-700" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <rect x="2" y="5" width="20" height="14" rx="2"/>
+              <path d="M2 10h20M6 15h4"/>
+            </svg>
+          </button>
+          <div id="form-card" class="hidden px-4 pb-4 pt-2 border-t border-gray-100 space-y-3 bg-gray-50/70">
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-[11px] font-bold text-gray-600">Número de tarjeta</label>
+                <span id="card-brand" class="text-[10px] font-extrabold text-[#006b68] uppercase">VISA / MC</span>
+              </div>
+              <input id="card-number" type="text" maxlength="19" oninput="formatCardNumber(this)" placeholder="4557 •••• •••• 1234" class="w-full px-3 py-2 text-sm bg-white border border-gray-300 rounded-lg font-mono focus:outline-none focus:border-[#006b68]">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-600 mb-1">Nombre del titular</label>
+              <input id="card-holder" type="text" placeholder="Como figura en la tarjeta" class="w-full px-3 py-2 text-sm bg-white border border-gray-300 rounded-lg uppercase focus:outline-none focus:border-[#006b68]">
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-gray-600 mb-1">Vencimiento</label>
+                <input id="card-expiry" type="text" maxlength="5" oninput="formatExpiry(this)" placeholder="MM/AA" class="w-full px-3 py-2 text-sm bg-white border border-gray-300 rounded-lg font-mono text-center focus:outline-none focus:border-[#006b68]">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-gray-600 mb-1">CVV</label>
+                <input id="card-cvv" type="password" maxlength="4" placeholder="•••" class="w-full px-3 py-2 text-sm bg-white border border-gray-300 rounded-lg font-mono text-center focus:outline-none focus:border-[#006b68]">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="pay-box-cash" class="bg-white rounded-2xl border-2 border-gray-200 overflow-hidden transition">
+          <button type="button" onclick="selectPaymentMethod('cash')" class="w-full p-4 flex items-center justify-between text-left cursor-pointer">
+            <span class="font-bold text-base text-gray-800">PAGO EN CAJA</span>
+            <svg class="w-10 h-8 text-gray-700" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <rect x="6" y="3" width="12" height="14" rx="1.5"/>
+              <circle cx="12" cy="10" r="2.5"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 13v5a3 3 0 003 3h9a3 3 0 003-3v-2"/>
+            </svg>
+          </button>
+          <div id="form-cash" class="hidden px-4 pb-3 pt-2 border-t border-gray-100 bg-emerald-50/50">
+            <p class="text-xs text-gray-700 leading-relaxed">
+              Se generará un <strong>código QR de reserva</strong>. Acércate a la caja de la cafetería UCAL para pagar dentro de tu tiempo de recojo.
+            </p>
+          </div>
+        </div>
+
+        <p id="payment-error" class="text-xs text-red-600 font-semibold text-center hidden"></p>
+      </div>
+
+      <div class="bg-white border-t border-gray-200 p-4 flex items-center gap-3 shrink-0">
+        <div class="flex-1 bg-white border border-gray-300 rounded-xl py-3 px-4 text-center">
+          <span id="payment-total-display" class="font-extrabold text-base text-gray-800">S/ 13.00</span>
+        </div>
+        <button type="button" onclick="confirmOrder()" class="flex-[1.3] ucal-magenta hover:opacity-95 active:scale-95 transition text-white font-bold text-sm py-3.5 px-5 rounded-xl shadow-md tracking-wide uppercase cursor-pointer">
+          CONFIRMAR
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 4: PEDIDO CONFIRMADO ==================== -->
+    <div id="screen-confirmed" class="screen flex-col h-full justify-between bg-[#f4f6f8]">
+      <div class="pt-9 pb-3 px-5 text-center bg-white border-b border-gray-200 shrink-0">
+        <h1 class="font-extrabold text-lg text-gray-800 tracking-wide">PEDIDO CONFIRMADO</h1>
+      </div>
+
+      <div class="flex-1 overflow-y-auto no-scrollbar px-5 py-3 flex flex-col items-center justify-between">
+        <div class="flex flex-col items-center">
+          <svg class="w-12 h-12" viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="36" fill="#e0f2f1"/>
+            <path d="M20 70 C20 55, 60 55, 60 70" fill="#006b68" stroke="#1f2937" stroke-width="2"/>
+            <circle cx="40" cy="36" r="14" fill="#fde68a" stroke="#1f2937" stroke-width="2"/>
+            <path d="M26 34 C26 20, 54 20, 54 34 C50 26, 30 26, 26 34 Z" fill="#1f2937"/>
+            <circle cx="35" cy="36" r="1.5" fill="#1f2937"/>
+            <circle cx="45" cy="36" r="1.5" fill="#1f2937"/>
+            <path d="M36 42 Q40 46 44 42" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span id="order-number-badge" class="text-[11px] font-bold text-[#006b68] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full mt-1">
+            Orden #UCAL-4821
+          </span>
+        </div>
+
+        <div class="w-full bg-white rounded-2xl p-3 shadow-sm border border-gray-200 flex flex-col items-center my-1">
+          <h2 id="confirmed-dish-top" class="font-extrabold text-xs text-center text-gray-800 uppercase tracking-wide mb-1.5">MENÚ EJECUTIVO: CARNE</h2>
+          <div class="flex items-center justify-center gap-3">
+            <img id="confirmed-dish-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80"
+                 onerror="this.src='https://placehold.co/300x200/006b68/ffffff?text=Menu'"
+                 alt="Plato confirmado" class="w-24 h-20 object-cover rounded-xl shadow-sm">
+            <div class="flex flex-col items-center">
+              <img id="confirmed-drink-img" src="https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=200&q=80"
+                   onerror="this.onerror=null;this.src='https://placehold.co/160x160/f8fafc/6b21a8?text=Bebida';"
+                   alt="Bebida confirmada" class="w-20 h-20 object-cover bg-white p-0.5 rounded-xl shadow-sm border border-gray-200 opacity-100">
+              <span id="confirmed-drink-label" class="text-[10px] font-bold text-gray-700 mt-1">Chicha Morada</span>
+            </div>
+          </div>
+          <h3 id="confirmed-dish-bottom" class="font-extrabold text-xs text-center text-gray-800 uppercase tracking-wide mt-1.5">MENÚ EJECUTIVO: CARNE</h3>
+          <p id="confirmed-payment-tag" class="text-[11px] text-gray-500 font-medium">Pagado con Yape &bull; S/ 13.00</p>
+
+          <div class="mt-2 w-full grid grid-cols-2 gap-2">
+            <div class="bg-[#8b1d6d]/10 border border-[#8b1d6d]/25 rounded-xl py-1.5 px-2.5 text-center">
+              <span class="block text-[9.5px] font-bold uppercase tracking-wider text-[#8b1d6d]">Tiempo de recojo</span>
+              <span id="confirmed-pickup-clock" class="text-xs font-extrabold text-gray-900">15 min</span>
+            </div>
+            <div class="bg-[#006b68]/10 border border-[#006b68]/25 rounded-xl py-1.5 px-2.5 text-center">
+              <span class="block text-[9.5px] font-bold uppercase tracking-wider text-[#006b68]">Tiempo de preparación</span>
+              <span id="confirmed-prep-time" class="text-xs font-extrabold text-gray-900">15 min</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center">
+          <div class="bg-white p-2 rounded-xl border border-gray-200 shadow-sm">
+            <svg class="w-24 h-24 text-gray-900" viewBox="0 0 100 100" fill="currentColor">
+              <path d="M10 10h25v25H10V10zm4 4v17h17V14H14zm4 4h9v9h-9v-9z"/>
+              <path d="M65 10h25v25H65V10zm4 4v17h17V14H69zm4 4h9v9h-9v-9z"/>
+              <path d="M10 65h25v25H10V65zm4 4v17h17V69H14zm4 4h9v9h-9v-9z"/>
+              <rect x="42" y="10" width="5" height="5"/><rect x="52" y="10" width="5" height="10"/>
+              <rect x="42" y="20" width="5" height="10"/><rect x="52" y="25" width="8" height="5"/>
+              <rect x="10" y="42" width="10" height="5"/><rect x="25" y="42" width="10" height="5"/>
+              <rect x="42" y="42" width="15" height="5"/><rect x="65" y="42" width="10" height="5"/>
+              <rect x="80" y="42" width="10" height="10"/><rect x="15" y="52" width="15" height="5"/>
+              <rect x="40" y="52" width="5" height="15"/><rect x="50" y="55" width="10" height="5"/>
+              <rect x="65" y="55" width="5" height="15"/><rect x="75" y="58" width="15" height="5"/>
+              <rect x="45" y="72" width="10" height="5"/><rect x="60" y="75" width="10" height="15"/>
+              <rect x="75" y="72" width="5" height="10"/><rect x="85" y="80" width="5" height="10"/>
+              <rect x="42" y="83" width="12" height="7"/>
+            </svg>
+          </div>
+          <div class="flex items-center gap-4 mt-1 text-gray-700">
+            <span class="font-extrabold text-sm tracking-wider">QR</span>
+            <button type="button" onclick="showStatusMessage('Ticket QR listo para mostrar en barra')" title="Descargar" class="p-1 hover:bg-gray-200 rounded-full cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            </button>
+            <button type="button" onclick="copyOrderShareLink()" title="Compartir" class="p-1 hover:bg-gray-200 rounded-full cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+            </button>
+          </div>
+          <p id="confirmed-action-msg" class="text-[11px] font-semibold text-[#006b68] mt-1 min-h-[16px]"></p>
+        </div>
+      </div>
+
+      <div class="bg-white border-t border-gray-200 p-3.5 shrink-0">
+        <button type="button" data-go-home="true" class="w-full ucal-teal hover:opacity-95 text-white font-bold text-xs py-3 rounded-xl uppercase tracking-wider cursor-pointer">
+          Volver al Inicio
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: MI PEDIDO ==================== -->
+    <div id="cart-modal" class="hidden absolute inset-0 bg-black/50 z-50 items-end">
+      <div class="bg-white w-full rounded-t-3xl p-5 space-y-4">
+        <div class="flex justify-between items-center border-b pb-3">
+          <h3 class="font-extrabold text-gray-800 text-base">Mi Pedido Actual</h3>
+          <button type="button" onclick="toggleCartModal()" class="text-gray-400 hover:text-gray-700 font-bold text-lg cursor-pointer">&times;</button>
+        </div>
+        <div class="flex items-center justify-between bg-gray-50 p-3 rounded-xl gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img id="modal-dish-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=200&q=80"
+                 onerror="this.src='https://placehold.co/200x200/006b68/ffffff?text=Plato'"
+                 class="w-12 h-12 rounded-lg object-cover shrink-0">
+            <img id="modal-drink-img" src="https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=200&q=80"
+                 onerror="this.onerror=null;this.src='https://placehold.co/200x200/f8fafc/6b21a8?text=Bebida';"
+                 class="w-12 h-12 rounded-lg object-cover bg-white border border-gray-200 p-0.5 shrink-0 opacity-100">
+            <div class="min-w-0">
+              <p id="modal-dish-name" class="font-bold text-xs text-gray-800 truncate">Menú Ejecutivo: Carne</p>
+              <p id="modal-drink-name" class="text-[11px] text-gray-600 truncate">+ Chicha Morada</p>
+              <div class="flex items-center gap-2.5 mt-0.5">
+                <div>
+                  <span class="block text-[9px] font-bold uppercase text-gray-500">Tiempo de recojo</span>
+                  <p id="modal-pickup-info" class="text-[11px] font-extrabold text-[#8b1d6d]">15 min</p>
+                </div>
+                <div class="border-l border-gray-200 pl-2">
+                  <span class="block text-[9px] font-bold uppercase text-gray-500">Tiempo de preparación</span>
+                  <p id="modal-prep-info" class="text-[11px] font-extrabold text-[#006b68]">15 min</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span id="modal-dish-price" class="font-extrabold text-[#8b1d6d] text-sm shrink-0">S/ 13.00</span>
+        </div>
+        <button type="button" onclick="toggleCartModal(); navigateTo('screen-payment')" class="w-full ucal-magenta text-white font-bold py-3 rounded-xl text-sm cursor-pointer">
+          Ir a Pagar
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const dishes = [
+      {
+        name: "Menú Ejecutivo: Carne",
+        price: 13.00,
+        prepMinutes: 15,
+        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        name: "Menú Ejecutivo: Pollo",
+        price: 12.00,
+        prepMinutes: 15,
+        img: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        name: "Bowl Teriyaki",
+        price: 11.50,
+        prepMinutes: 12,
+        img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        name: "Burger Clásica",
+        price: 10.50,
+        prepMinutes: 10,
+        img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80"
+      }
+    ];
+
+    const drinks = [
+      {
+        name: "Chicha Morada",
+        bgClass: "bg-white",
+        img: "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=240&q=80"
+      },
+      {
+        name: "Maracuyá",
+        bgClass: "bg-white",
+        img: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=240&q=80"
+      },
+      {
+        name: "Limonada Frozen",
+        bgClass: "bg-white",
+        img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=240&q=80"
+      }
+    ];
+
+    let selectedDishIndex = 0;
+    let selectedDrinkIndex = 0;
+    let selectedPayment = null;
+    let pickupMinutesOffset = 15;
+    let lastConfirmedOrderId = 4821;
+    let lastConfirmedPickup = "15 min";
+    let currentInfoSlide = 0;
+    const totalInfoSlides = 2;
+
+    function showHomeNotice(message) {
+      const el = document.getElementById('home-notice-msg');
+      if (el) el.textContent = message;
+    }
+
+    function setInfoSlide(index) {
+      currentInfoSlide = ((index % totalInfoSlides) + totalInfoSlides) % totalInfoSlides;
+      const track = document.getElementById('info-slides-track');
+      if (track) {
+        track.style.transform = `translateX(-${currentInfoSlide * 100}%)`;
+      }
+      document.querySelectorAll('#info-carousel-dots .info-dot').forEach((dot, idx) => {
+        if (idx === currentInfoSlide) {
+          dot.classList.remove('bg-gray-300');
+          dot.classList.add('bg-[#8b1d6d]');
+        } else {
+          dot.classList.remove('bg-[#8b1d6d]');
+          dot.classList.add('bg-gray-300');
+        }
+      });
+    }
+
+    function nextInfoSlide() {
+      setInfoSlide(currentInfoSlide + 1);
+    }
+
+    function prevInfoSlide() {
+      setInfoSlide(currentInfoSlide - 1);
+    }
+
+    function enableTouchDragScroll(el) {
+      if (!el) return;
+      let startX = 0;
+      let scrollLeft = 0;
+      let isDragging = false;
+
+      el.addEventListener('touchstart', (e) => {
+        if (!e.touches.length) return;
+        isDragging = true;
+        startX = e.touches[0].pageX - el.offsetLeft;
+        scrollLeft = el.scrollLeft;
+      }, { passive: true });
+
+      el.addEventListener('touchmove', (e) => {
+        if (!isDragging || !e.touches.length) return;
+        const x = e.touches[0].pageX - el.offsetLeft;
+        el.scrollLeft = scrollLeft - (x - startX) * 1.25;
+      }, { passive: true });
+
+      el.addEventListener('touchend', () => {
+        isDragging = false;
+      });
+    }
+
+    function getPickupDurationLabel(minutes) {
+      return `${minutes} min`;
+    }
+
+    function getPrepDurationLabel(dish) {
+      const prep = dish && dish.prepMinutes ? dish.prepMinutes : 15;
+      return `${prep} min`;
+    }
+
+    function refreshPickupDisplays() {
+      const durationLabel = getPickupDurationLabel(pickupMinutesOffset);
+      const prepLabel = getPrepDurationLabel(dishes[selectedDishIndex]);
+      document.getElementById('live-pickup-preview').textContent = durationLabel;
+      document.getElementById('live-prep-preview').textContent = prepLabel;
+      document.getElementById('summary-pickup-time').textContent = `Tiempo de recojo: ${durationLabel}`;
+      document.getElementById('summary-prep-time').textContent = `Tiempo de preparación: ${prepLabel}`;
+      document.getElementById('modal-pickup-info').textContent = durationLabel;
+      document.getElementById('modal-prep-info').textContent = prepLabel;
+    }
+
+    function selectPickupOption(minutes, btnEl) {
+      pickupMinutesOffset = minutes;
+      document.querySelectorAll('.pickup-btn').forEach(btn => {
+        btn.classList.remove('border-[#006b68]', 'bg-[#006b68]', 'text-white');
+        btn.classList.add('border-gray-200', 'bg-white', 'text-gray-700');
+      });
+      if (btnEl) {
+        btnEl.classList.remove('border-gray-200', 'bg-white', 'text-gray-700');
+        btnEl.classList.add('border-[#006b68]', 'bg-[#006b68]', 'text-white');
+      }
+      refreshPickupDisplays();
+    }
+
+    function navigateTo(screenId) {
+      try {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        const target = document.getElementById(screenId);
+        if (target) {
+          target.classList.add('active');
+        }
+        refreshPickupDisplays();
+
+        if (screenId === 'screen-payment') {
+          updatePaymentSummary();
+        }
+      } catch (err) {
+        console.error('Error de navegación:', err);
+      }
+    }
+
+    function selectDrink(index) {
+      selectedDrinkIndex = index;
+      const drink = drinks[index];
+      document.getElementById('selected-drink-badge').textContent = drink.name;
+
+      document.querySelectorAll('.drink-card').forEach((card, i) => {
+        if (i === index) {
+          card.classList.remove('border-transparent');
+          card.classList.add('border-[#006b68]');
+        } else {
+          card.classList.add('border-transparent');
+          card.classList.remove('border-[#006b68]');
+        }
+      });
+    }
+
+    function selectDish(index) {
+      selectedDishIndex = index;
+      document.querySelectorAll('.dish-card').forEach((card, i) => {
+        const priceTag = card.querySelector('span:last-child');
+        if (i === index) {
+          card.classList.remove('border-transparent');
+          card.classList.add('border-[#8b1d6d]');
+          if (priceTag) {
+            priceTag.classList.remove('text-[#006b68]');
+            priceTag.classList.add('text-[#8b1d6d]');
+          }
+        } else {
+          card.classList.add('border-transparent');
+          card.classList.remove('border-[#8b1d6d]');
+          if (priceTag) {
+            priceTag.classList.remove('text-[#8b1d6d]');
+            priceTag.classList.add('text-[#006b68]');
+          }
+        }
+      });
+      refreshPickupDisplays();
+    }
+
+    function toggleCartModal() {
+      const modal = document.getElementById('cart-modal');
+      const dish = dishes[selectedDishIndex];
+      const drink = drinks[selectedDrinkIndex];
+      const modalDrinkImg = document.getElementById('modal-drink-img');
+      document.getElementById('modal-dish-img').src = dish.img;
+      modalDrinkImg.src = drink.img;
+      modalDrinkImg.className = `w-12 h-12 rounded-lg object-cover ${drink.bgClass} border border-gray-200 p-0.5 shrink-0 opacity-100`;
+      document.getElementById('modal-dish-name').textContent = dish.name;
+      document.getElementById('modal-drink-name').textContent = "+ " + drink.name;
+      document.getElementById('modal-dish-price').textContent = `S/ ${dish.price.toFixed(2)}`;
+      refreshPickupDisplays();
+      modal.classList.toggle('hidden');
+      modal.classList.toggle('flex');
+    }
+
+    function updatePaymentSummary() {
+      const dish = dishes[selectedDishIndex];
+      const drink = drinks[selectedDrinkIndex];
+      const summaryDrinkImg = document.getElementById('summary-drink-img');
+      document.getElementById('summary-dish-img').src = dish.img;
+      summaryDrinkImg.src = drink.img;
+      summaryDrinkImg.className = `w-12 h-12 rounded-lg object-cover ${drink.bgClass} border border-gray-200 p-0.5 shrink-0 opacity-100`;
+      document.getElementById('summary-dish-name').textContent = `${dish.name} + ${drink.name}`;
+      document.getElementById('summary-dish-price').textContent = `S/ ${dish.price.toFixed(2)}`;
+      document.getElementById('payment-total-display').textContent = `S/ ${dish.price.toFixed(2)}`;
+      refreshPickupDisplays();
+    }
+
+    function selectPaymentMethod(method) {
+      selectedPayment = method;
+      document.getElementById('payment-error').classList.add('hidden');
+
+      ['yape', 'card', 'cash'].forEach(m => {
+        const box = document.getElementById(`pay-box-${m}`);
+        const form = document.getElementById(`form-${m}`);
+        if (m === method) {
+          box.classList.remove('border-gray-200');
+          box.classList.add('border-[#8b1d6d]');
+          form.classList.remove('hidden');
+        } else {
+          box.classList.add('border-gray-200');
+          box.classList.remove('border-[#8b1d6d]');
+          form.classList.add('hidden');
+        }
+      });
+    }
+
+    function formatCardNumber(input) {
+      let val = input.value.replace(/\D/g, '').substring(0, 16);
+      const brandLabel = document.getElementById('card-brand');
+      if (val.startsWith('4')) brandLabel.textContent = 'VISA';
+      else if (val.startsWith('5')) brandLabel.textContent = 'MASTERCARD';
+      else brandLabel.textContent = 'VISA / MC';
+
+      input.value = val.replace(/(\d{4})(?=\d)/g, '$1 ');
+    }
+
+    function formatExpiry(input) {
+      let val = input.value.replace(/\D/g, '').substring(0, 4);
+      if (val.length >= 3) {
+        input.value = val.substring(0, 2) + '/' + val.substring(2);
+      } else {
+        input.value = val;
+      }
+    }
+
+    function confirmOrder() {
+      try {
+        const errEl = document.getElementById('payment-error');
+        if (!selectedPayment) {
+          errEl.textContent = "Por favor, selecciona un método de pago.";
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        if (selectedPayment === 'yape') {
+          const phone = document.getElementById('yape-phone').value.trim();
+          const code = document.getElementById('yape-code').value.trim();
+          if (phone.length < 9 || code.length < 6) {
+            errEl.textContent = "Ingresa tu celular (9 dígitos) y código Yape (6 dígitos).";
+            errEl.classList.remove('hidden');
+            return;
+          }
+        }
+
+        if (selectedPayment === 'card') {
+          const num = document.getElementById('card-number').value.replace(/\s/g, '');
+          const holder = document.getElementById('card-holder').value.trim();
+          const exp = document.getElementById('card-expiry').value.trim();
+          const cvv = document.getElementById('card-cvv').value.trim();
+          if (num.length < 16 || !holder || exp.length < 5 || cvv.length < 3) {
+            errEl.textContent = "Completa todos los datos de tu tarjeta correctamente.";
+            errEl.classList.remove('hidden');
+            return;
+          }
+        }
+
+        const dish = dishes[selectedDishIndex];
+        const drink = drinks[selectedDrinkIndex];
+        const methodLabels = {
+          yape: 'Pagado con Yape',
+          card: 'Pagado con Tarjeta',
+          cash: 'Pendiente pago en caja'
+        };
+        lastConfirmedOrderId = Math.floor(1000 + Math.random() * 9000);
+        const pickupDurationText = getPickupDurationLabel(pickupMinutesOffset);
+        const prepDurationText = getPrepDurationLabel(dish);
+        lastConfirmedPickup = pickupDurationText;
+
+        document.getElementById('order-number-badge').textContent = `Orden #UCAL-${lastConfirmedOrderId}`;
+        document.getElementById('confirmed-dish-top').textContent = dish.name.toUpperCase();
+        document.getElementById('confirmed-dish-bottom').textContent = dish.name.toUpperCase();
+        document.getElementById('confirmed-dish-img').src = dish.img;
+        const confirmedDrinkImg = document.getElementById('confirmed-drink-img');
+        confirmedDrinkImg.src = drink.img;
+        confirmedDrinkImg.className = `w-20 h-20 object-cover ${drink.bgClass} p-0.5 rounded-xl shadow-sm border border-gray-200 opacity-100`;
+        document.getElementById('confirmed-drink-label').textContent = drink.name;
+        document.getElementById('confirmed-payment-tag').textContent = `${methodLabels[selectedPayment]} • S/ ${dish.price.toFixed(2)}`;
+        document.getElementById('confirmed-pickup-clock').textContent = pickupDurationText;
+        document.getElementById('confirmed-prep-time').textContent = prepDurationText;
+        showStatusMessage("");
+
+        navigateTo('screen-confirmed');
+      } catch (err) {
+        console.error('Error al confirmar pedido:', err);
+      }
+    }
+
+    function showStatusMessage(msg) {
+      const el = document.getElementById('confirmed-action-msg');
+      if (el) el.textContent = msg;
+    }
+
+    function copyOrderShareLink() {
+      const dish = dishes[selectedDishIndex];
+      const drink = drinks[selectedDrinkIndex];
+      const prepLabel = getPrepDurationLabel(dish);
+      const text = `Orden #${lastConfirmedOrderId} Cafetería UCAL (${dish.name} + ${drink.name}) - Tiempo de recojo: ${lastConfirmedPickup} | Tiempo de preparación: ${prepLabel}`;
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showStatusMessage("Tiempos de recojo y preparación copiados");
+    }
+
+    document.addEventListener('click', function (e) {
+      const menuTrigger = e.target.closest('[data-go-menu="true"]');
+      if (menuTrigger) {
+        e.preventDefault();
+        navigateTo('screen-menu');
+        return;
+      }
+
+      const homeTrigger = e.target.closest('[data-go-home="true"]');
+      if (homeTrigger) {
+        e.preventDefault();
+        navigateTo('screen-home');
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', function () {
+      refreshPickupDisplays();
+      setInfoSlide(0);
+      enableTouchDragScroll(document.getElementById('fijas-track'));
+      enableTouchDragScroll(document.getElementById('quick-clic-track'));
+    });
+  </script>
+</body>
+</html>
